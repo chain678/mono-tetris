@@ -514,13 +514,26 @@ function openRestartDialog() {
 
 function cancelRestart() {
   restartDialog.style.display = "none";
+  let remaining = 3;
+  countdownEl.textContent = remaining;
+  countdownEl.style.display = "flex";
 
-  paused = false;
-  pauseBtn.textContent = "PAUSE";
-  dropCounter = 0;
-  lastTime = 0;
+  restartCountdownInterval = setInterval(() => {
+    remaining--;
+    if (remaining > 0) countdownEl.textContent = remaining;
+  }, 1000);
 
-  draw();
+  restartCountdownTimer = setTimeout(() => {
+    clearInterval(restartCountdownInterval);
+    restartCountdownInterval = null;
+    restartCountdownTimer = null;
+    countdownEl.style.display = "none";
+    paused = false;
+    pauseBtn.textContent = "PAUSE";
+    dropCounter = 0;
+    lastTime = 0;
+    draw();
+  }, 3000);
 }
 
 function showMainMenu() {
