@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -21,16 +22,9 @@
     gap: 24px;
     align-items: flex-start;
   }
-  canvas {
-    display: block;
-    background: #000;
-  }
-  #game {
-    border: 2px solid #fff;
-  }
-  .side {
-    width: 150px;
-  }
+  canvas { display: block; background: #000; }
+  #game { border: 2px solid #fff; }
+  .side { width: 150px; }
   h1 {
     margin: 0 0 18px;
     font-size: 22px;
@@ -47,9 +41,7 @@
     letter-spacing: 1px;
     margin-bottom: 5px;
   }
-  .stat strong {
-    font-size: 20px;
-  }
+  .stat strong { font-size: 20px; }
   .next-box {
     border: 1px solid #fff;
     padding: 8px;
@@ -60,10 +52,7 @@
     letter-spacing: 1px;
     margin-bottom: 6px;
   }
-  #next {
-    width: 120px;
-    height: 90px;
-  }
+  #next { width: 120px; height: 90px; }
   button {
     width: 100%;
     background: #000;
@@ -75,10 +64,7 @@
     font-weight: bold;
     letter-spacing: 1px;
   }
-  button:hover {
-    background: #fff;
-    color: #000;
-  }
+  button:hover { background: #fff; color: #000; }
   .help {
     margin-top: 14px;
     border-top: 1px solid #444;
@@ -124,31 +110,16 @@
 </style>
 </head>
 <body>
+
 <div class="wrap">
   <canvas id="game" width="300" height="600"></canvas>
 
   <div class="side">
     <h1>MONO TETRIS</h1>
-
-    <div class="stat">
-      <span>SCORE</span>
-      <strong id="score">0</strong>
-    </div>
-
-    <div class="stat">
-      <span>LINES</span>
-      <strong id="lines">0</strong>
-    </div>
-
-    <div class="stat">
-      <span>BEST SCORE</span>
-      <strong id="bestScore">0</strong>
-    </div>
-
-    <div class="stat">
-      <span>BEST LINES</span>
-      <strong id="bestLines">0</strong>
-    </div>
+    <div class="stat"><span>SCORE</span><strong id="score">0</strong></div>
+    <div class="stat"><span>LINES</span><strong id="lines">0</strong></div>
+    <div class="stat"><span>BEST SCORE</span><strong id="bestScore">0</strong></div>
+    <div class="stat"><span>BEST LINES</span><strong id="bestLines">0</strong></div>
 
     <div class="next-box">
       <div class="next-title">NEXT</div>
@@ -168,6 +139,7 @@
     </div>
   </div>
 </div>
+
 <div class="dialog-backdrop" id="restartDialog">
   <div class="dialog">
     <p>정말 게임을 재시작할까요?</p>
@@ -177,6 +149,7 @@
     </div>
   </div>
 </div>
+
 <div id="countdown">3</div>
 
 <div class="main-menu" id="mainMenu">
@@ -188,12 +161,14 @@
       <button id="highScoresBtn">HIGH SCORES</button>
       <button id="howToPlayBtn">HOW TO PLAY</button>
     </div>
+
     <div class="menu-page" id="highScoresPage">
       <h3>HIGH SCORES</h3>
       <p>BEST SCORE: <strong id="menuBestScore">0</strong></p>
       <p>BEST LINES: <strong id="menuBestLines">0</strong></p>
       <button class="backMenuBtn">BACK</button>
     </div>
+
     <div class="menu-page" id="howToPlayPage">
       <h3>HOW TO PLAY</h3>
       <p>← → &nbsp; MOVE</p>
@@ -203,6 +178,7 @@
       <p>P &nbsp; PAUSE</p>
       <button class="backMenuBtn">BACK</button>
     </div>
+
     <div class="menu-footer">SELECT AN OPTION</div>
   </div>
 </div>
@@ -227,8 +203,10 @@ const restartDialog = document.getElementById("restartDialog");
 const confirmRestartBtn = document.getElementById("confirmRestart");
 const cancelRestartBtn = document.getElementById("cancelRestart");
 const countdownEl = document.getElementById("countdown");
+
 let restartCountdownTimer = null;
 let restartCountdownInterval = null;
+
 const mainMenu = document.getElementById("mainMenu");
 const startGameBtn = document.getElementById("startGameBtn");
 const highScoresBtn = document.getElementById("highScoresBtn");
@@ -412,7 +390,6 @@ function rotate() {
   if (!collide(current, 0, 0, rotated)) {
     current.shape = rotated;
   } else {
-    // 간단한 벽 보정
     if (!collide(current, -1, 0, rotated)) {
       current.x--;
       current.shape = rotated;
@@ -573,6 +550,7 @@ function startOrResumeGame() {
   mainMenu.style.display = "none";
   highScoresPage.style.display = "none";
   howToPlayPage.style.display = "none";
+
   if (!started) {
     started = true;
     resetGame();
@@ -586,24 +564,29 @@ function startOrResumeGame() {
 }
 
 startGameBtn.addEventListener("click", startOrResumeGame);
+
 highScoresBtn.addEventListener("click", () => {
   highScoresPage.style.display = "block";
   howToPlayPage.style.display = "none";
 });
+
 howToPlayBtn.addEventListener("click", () => {
   howToPlayPage.style.display = "block";
   highScoresPage.style.display = "none";
 });
+
 document.querySelectorAll(".backMenuBtn").forEach(btn => {
   btn.addEventListener("click", () => {
     highScoresPage.style.display = "none";
     howToPlayPage.style.display = "none";
   });
 });
+
 menuBtn.addEventListener("click", showMainMenu);
 
 pauseBtn.addEventListener("click", togglePause);
 restartBtn.addEventListener("click", openRestartDialog);
+
 confirmRestartBtn.addEventListener("click", () => {
   restartDialog.style.display = "none";
   clearInterval(restartCountdownInterval);
@@ -613,10 +596,12 @@ confirmRestartBtn.addEventListener("click", () => {
   countdownEl.style.display = "none";
   resetGame();
 });
+
 cancelRestartBtn.addEventListener("click", cancelRestart);
 
 document.addEventListener("keydown", event => {
   if (!started || mainMenu.style.display === "flex") return;
+
   if (event.key === "ArrowLeft") {
     event.preventDefault();
     move(-1);
@@ -635,6 +620,15 @@ document.addEventListener("keydown", event => {
   } else if (event.key.toLowerCase() === "p") {
     togglePause();
   } else if (event.key.toLowerCase() === "r") {
+    event.preventDefault();
+
+    // 게임 오버 상태에서는 확인 창 없이 즉시 새 게임 시작
+    if (gameOver) {
+      resetGame();
+      return;
+    }
+
+    // 플레이 중 R키를 누르면 기존 재시작 확인 창 표시
     openRestartDialog();
   }
 
