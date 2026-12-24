@@ -77,81 +77,35 @@
     .wrap { transform: scale(.8); transform-origin: center; }
   }
   .dialog-backdrop {
-    position: fixed;
-    inset: 0;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    background: rgba(0,0,0,.82);
-    z-index: 10;
+    position: fixed; inset: 0; display: none; align-items: center;
+    justify-content: center; background: rgba(0,0,0,.82); z-index: 10;
   }
   .dialog {
-    width: min(300px, calc(100vw - 40px));
-    padding: 22px;
-    border: 1px solid #fff;
-    background: #000;
-    text-align: center;
+    width: min(300px, calc(100vw - 40px)); padding: 22px;
+    border: 1px solid #fff; background: #000; text-align: center;
   }
   .dialog p { margin: 0 0 14px; line-height: 1.5; }
   .dialog-actions { display: flex; gap: 10px; }
   .dialog-actions button { margin-top: 0; }
   #countdown {
-    display: none;
-    position: fixed;
-    inset: 0;
-    align-items: center;
-    justify-content: center;
-    background: rgba(0,0,0,.78);
-    color: #fff;
-    font-size: 26px;
-    font-weight: bold;
-    z-index: 9;
-    pointer-events: none;
+    display: none; position: fixed; inset: 0; align-items: center;
+    justify-content: center; background: rgba(0,0,0,.78); color: #fff;
+    font-size: 26px; font-weight: bold; z-index: 9; pointer-events: none;
   }
   .main-menu {
-    position: fixed;
-    inset: 0;
-    z-index: 20;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #000;
-    color: #fff;
-    padding: 20px;
+    position: fixed; inset: 0; z-index: 20; display: flex;
+    align-items: center; justify-content: center; background: #000;
+    color: #fff; padding: 20px;
   }
   .menu-panel { width: min(360px, 100%); text-align: center; }
   .menu-panel h2 { margin: 0; font-size: 32px; letter-spacing: 5px; }
-  .menu-subtitle {
-    margin: 10px 0 30px;
-    color: #888;
-    font-size: 11px;
-    letter-spacing: 3px;
-  }
+  .menu-subtitle { margin: 10px 0 30px; color: #888; font-size: 11px; letter-spacing: 3px; }
   .menu-options { display: grid; gap: 10px; }
   .menu-options button { padding: 14px; margin: 0; font-size: 13px; }
-  .menu-footer {
-    margin-top: 24px;
-    color: #666;
-    font-size: 10px;
-    letter-spacing: 2px;
-  }
-  .menu-page {
-    display: none;
-    margin-top: 22px;
-    padding: 16px;
-    border: 1px solid #555;
-    text-align: left;
-  }
-  .menu-page h3 {
-    margin: 0 0 16px;
-    text-align: center;
-    letter-spacing: 2px;
-  }
-  .menu-page p {
-    font-size: 13px;
-    border-bottom: 1px solid #222;
-    padding-bottom: 8px;
-  }
+  .menu-footer { margin-top: 24px; color: #666; font-size: 10px; letter-spacing: 2px; }
+  .menu-page { display: none; margin-top: 22px; padding: 16px; border: 1px solid #555; text-align: left; }
+  .menu-page h3 { margin: 0 0 16px; text-align: center; letter-spacing: 2px; }
+  .menu-page p { font-size: 13px; border-bottom: 1px solid #222; padding-bottom: 8px; }
   .menu-page button { margin-top: 12px; }
 </style>
 </head>
@@ -162,26 +116,10 @@
 
   <div class="side">
     <h1>MONO TETRIS</h1>
-
-    <div class="stat">
-      <span>SCORE</span>
-      <strong id="score">0</strong>
-    </div>
-
-    <div class="stat">
-      <span>LINES</span>
-      <strong id="lines">0</strong>
-    </div>
-
-    <div class="stat">
-      <span>BEST SCORE</span>
-      <strong id="bestScore">0</strong>
-    </div>
-
-    <div class="stat">
-      <span>BEST LINES</span>
-      <strong id="bestLines">0</strong>
-    </div>
+    <div class="stat"><span>SCORE</span><strong id="score">0</strong></div>
+    <div class="stat"><span>LINES</span><strong id="lines">0</strong></div>
+    <div class="stat"><span>BEST SCORE</span><strong id="bestScore">0</strong></div>
+    <div class="stat"><span>BEST LINES</span><strong id="bestLines">0</strong></div>
 
     <div class="next-box">
       <div class="next-title">NEXT</div>
@@ -218,7 +156,6 @@
   <div class="menu-panel">
     <h2>MONO TETRIS</h2>
     <div class="menu-subtitle">MONOCHROME EDITION</div>
-
     <div class="menu-options">
       <button id="startGameBtn">▶ GAME START</button>
       <button id="highScoresBtn">HIGH SCORES</button>
@@ -453,7 +390,6 @@ function rotate() {
   if (!collide(current, 0, 0, rotated)) {
     current.shape = rotated;
   } else {
-    // 간단한 벽 보정
     if (!collide(current, -1, 0, rotated)) {
       current.x--;
       current.shape = rotated;
@@ -562,10 +498,7 @@ function draw() {
 }
 
 function togglePause() {
-  if (!started || gameOver ||
-      restartDialog.style.display === "flex" ||
-      restartCountdownTimer) return;
-
+  if (!started || gameOver || restartDialog.style.display === "flex" || restartCountdownTimer) return;
   paused = !paused;
   pauseBtn.textContent = paused ? "RESUME" : "PAUSE";
   draw();
@@ -573,14 +506,12 @@ function togglePause() {
 
 function openRestartDialog() {
   if (!started || restartCountdownTimer) return;
-
   paused = true;
   pauseBtn.textContent = "RESUME";
   restartDialog.style.display = "flex";
   draw();
 }
 
-// 아니요: 카운트다운 없이 즉시 기존 게임으로 복귀
 function cancelRestart() {
   restartDialog.style.display = "none";
 
@@ -643,34 +574,16 @@ menuBtn.addEventListener("click", showMainMenu);
 pauseBtn.addEventListener("click", togglePause);
 restartBtn.addEventListener("click", openRestartDialog);
 
-// 예: 3초 카운트다운 후 새 게임 시작
 confirmRestartBtn.addEventListener("click", () => {
   restartDialog.style.display = "none";
-
-  let remaining = 3;
-  countdownEl.textContent = remaining;
-  countdownEl.style.display = "flex";
-
-  restartCountdownInterval = setInterval(() => {
-    remaining--;
-
-    if (remaining > 0) {
-      countdownEl.textContent = remaining;
-    }
-  }, 1000);
-
-  restartCountdownTimer = setTimeout(() => {
-    clearInterval(restartCountdownInterval);
-
-    restartCountdownInterval = null;
-    restartCountdownTimer = null;
-
-    countdownEl.style.display = "none";
-    resetGame();
-  }, 3000);
+  clearInterval(restartCountdownInterval);
+  clearTimeout(restartCountdownTimer);
+  restartCountdownInterval = null;
+  restartCountdownTimer = null;
+  countdownEl.style.display = "none";
+  resetGame();
 });
 
-// 아니요 버튼
 cancelRestartBtn.addEventListener("click", cancelRestart);
 
 document.addEventListener("keydown", event => {
@@ -696,12 +609,13 @@ document.addEventListener("keydown", event => {
   } else if (event.key.toLowerCase() === "r") {
     event.preventDefault();
 
-    // 게임 오버 상태에서는 R키로 즉시 새 게임 시작
+    // 게임 오버 상태에서는 확인 창 없이 즉시 새 게임 시작
     if (gameOver) {
       resetGame();
       return;
     }
 
+    // 플레이 중 R키를 누르면 기존 재시작 확인 창 표시
     openRestartDialog();
   }
 
@@ -714,10 +628,7 @@ function update(time = 0) {
 
   if (started && !paused && !gameOver) {
     dropCounter += delta;
-
-    if (dropCounter > dropInterval) {
-      drop();
-    }
+    if (dropCounter > dropInterval) drop();
   }
 
   draw();
@@ -728,7 +639,6 @@ resetGame();
 started = false;
 paused = true;
 mainMenu.style.display = "flex";
-
 requestAnimationFrame(update);
 </script>
 </body>
